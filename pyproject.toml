@@ -15,3 +15,6 @@ dev = [
     "ruff",
     "pre-commit",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
