@@ -7,6 +7,9 @@ dependencies = [
     "pyyaml",
     "pandas",
     "numpy",
+    "pymupdf",
+    "pdfplumber",
+    "beautifulsoup4",
 ]
 
 [dependency-groups]
