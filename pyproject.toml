@@ -10,6 +10,7 @@ dependencies = [
     "pymupdf",
     "pdfplumber",
     "beautifulsoup4",
+    "datasketch",
 ]
 
 [dependency-groups]
