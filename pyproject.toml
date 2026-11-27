@@ -13,6 +13,16 @@ dependencies = [
     "datasketch",
 ]
 
+[project.optional-dependencies]
+train = [
+    "transformers",
+    "peft",
+    "trl",
+    "bitsandbytes",
+    "torch",
+    "datasets",
+]
+
 [dependency-groups]
 dev = [
     "pytest",
