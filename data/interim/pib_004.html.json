@@ -1,0 +1,10 @@
+{
+  "doc_id": "pib_004.html",
+  "source_file": "/home/altamash/defence-slm/data/raw/pib_004.html",
+  "characters_kept": 1280,
+  "characters_removed": 0,
+  "suspected_garbled_pages": [],
+  "num_pages": 1,
+  "extractor_used": "beautifulsoup4",
+  "tables_detected": true
+}

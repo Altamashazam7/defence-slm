@@ -1,0 +1,12 @@
+{
+  "doc_id": "mod_annual_report_2021_22.pdf",
+  "source_file": "/home/altamash/defence-slm/data/raw/mod_annual_report_2021_22.pdf",
+  "characters_kept": 0,
+  "characters_removed": 0,
+  "suspected_garbled_pages": [],
+  "num_pages": 240,
+  "extractor_used": "pymupdf",
+  "tables_detected": false,
+  "pages_successful": 240,
+  "pages_failed": 0
+}

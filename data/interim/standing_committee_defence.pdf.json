@@ -1,0 +1,12 @@
+{
+  "doc_id": "standing_committee_defence.pdf",
+  "source_file": "/home/altamash/defence-slm/data/raw/standing_committee_defence.pdf",
+  "characters_kept": 276919,
+  "characters_removed": 12819,
+  "suspected_garbled_pages": [],
+  "num_pages": 151,
+  "extractor_used": "pymupdf",
+  "tables_detected": true,
+  "pages_successful": 151,
+  "pages_failed": 0
+}

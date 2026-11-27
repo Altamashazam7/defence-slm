@@ -1,0 +1,148 @@
+{
+  "processed": 20,
+  "skipped": 3,
+  "failed": 1,
+  "results": [
+    {
+      "file": ".gitkeep",
+      "doc_id": ".gitkeep",
+      "status": "failed",
+      "error": "Unsupported source type: <none>"
+    },
+    {
+      "file": "dap2020.pdf",
+      "doc_id": "dap2020.pdf",
+      "status": "skipped"
+    },
+    {
+      "file": "defence_research_and_development_organisation_drdo_india_science_technology_innovation_isti_portal.html",
+      "doc_id": "defence_research_and_development_organisation_drdo_india_science_technology_innovation_isti_portal.html",
+      "status": "skipped"
+    },
+    {
+      "file": "defence_research_and_development_organisation_wikipedia.html",
+      "doc_id": "defence_research_and_development_organisation_wikipedia.html",
+      "status": "skipped"
+    },
+    {
+      "file": "mod_annual_report_2021_22.pdf",
+      "doc_id": "mod_annual_report_2021_22.pdf",
+      "status": "processed",
+      "extractor_used": "pymupdf"
+    },
+    {
+      "file": "mod_annual_report_2022_23.pdf",
+      "doc_id": "mod_annual_report_2022_23.pdf",
+      "status": "processed",
+      "extractor_used": "pymupdf"
+    },
+    {
+      "file": "mod_annual_report_2023_24.pdf",
+      "doc_id": "mod_annual_report_2023_24.pdf",
+      "status": "processed",
+      "extractor_used": "pymupdf"
+    },
+    {
+      "file": "pib_001.html",
+      "doc_id": "pib_001.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_002.html",
+      "doc_id": "pib_002.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_003.html",
+      "doc_id": "pib_003.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_004.html",
+      "doc_id": "pib_004.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_005.html",
+      "doc_id": "pib_005.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_006.html",
+      "doc_id": "pib_006.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_007.html",
+      "doc_id": "pib_007.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_008.html",
+      "doc_id": "pib_008.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_009.html",
+      "doc_id": "pib_009.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_010.html",
+      "doc_id": "pib_010.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_011.html",
+      "doc_id": "pib_011.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_012.html",
+      "doc_id": "pib_012.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_013.html",
+      "doc_id": "pib_013.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_014.html",
+      "doc_id": "pib_014.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_015.html",
+      "doc_id": "pib_015.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "pib_016.html",
+      "doc_id": "pib_016.html",
+      "status": "processed",
+      "extractor_used": "beautifulsoup4"
+    },
+    {
+      "file": "standing_committee_defence.pdf",
+      "doc_id": "standing_committee_defence.pdf",
+      "status": "processed",
+      "extractor_used": "pymupdf"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "doc_id": "mod_annual_report_2023_24.pdf",
+  "source_file": "/home/altamash/defence-slm/data/raw/mod_annual_report_2023_24.pdf",
+  "characters_kept": 363038,
+  "characters_removed": 7420,
+  "suspected_garbled_pages": [],
+  "num_pages": 228,
+  "extractor_used": "pymupdf",
+  "tables_detected": true,
+  "pages_successful": 228,
+  "pages_failed": 0
+}

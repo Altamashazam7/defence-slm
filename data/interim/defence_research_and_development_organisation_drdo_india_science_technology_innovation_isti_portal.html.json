@@ -1,0 +1,10 @@
+{
+  "doc_id": "defence_research_and_development_organisation_drdo_india_science_technology_innovation_isti_portal.html",
+  "source_file": "/home/altamash/defence-slm/data/raw/defence_research_and_development_organisation_drdo_india_science_technology_innovation_isti_portal.html",
+  "characters_kept": 1324,
+  "characters_removed": 64,
+  "suspected_garbled_pages": [],
+  "num_pages": 1,
+  "extractor_used": "beautifulsoup4",
+  "tables_detected": false
+}
