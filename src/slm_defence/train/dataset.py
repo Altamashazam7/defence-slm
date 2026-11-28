@@ -26,7 +26,7 @@ def load_combined_dataset(
     task2_path: str | Path | None = _PROJECT_ROOT
     / "data"
     / "interim"
-    / "task2_passages.csv",
+    / "task2_reference_summaries.csv",
     *,
     include_refusals: bool = True,
 ) -> list[TrainingExample]:
@@ -56,7 +56,7 @@ def load_combined_dataset(
     if task2_path is not None:
         for row in _read_csv(task2_path):
             text = _value(row, "source_text") or _value(row, "text")
-            summary = _value(row, "summary")
+            summary = _value(row, "summary") or _value(row, "reference_summary")
             if text and summary:
                 examples.append(
                     {
