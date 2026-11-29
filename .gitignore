@@ -19,3 +19,6 @@ data/raw/*
 
 models/
 *.zip
+
+models/
+*.zip
