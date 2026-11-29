@@ -16,3 +16,6 @@ extract.log
 # Raw source files
 data/raw/*
 !data/raw/.gitkeep
+
+models/
+*.zip
