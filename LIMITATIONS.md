@@ -46,6 +46,11 @@ terms against the controlling source or an authoritative glossary.
 
 ## Training and reproducibility
 
+The reported base model is `Qwen/Qwen2.5-1.5B-Instruct`; the reported method
+is QLoRA. The documented dataset has 3,907 examples and the reported final
+training loss is `0.05205`. The repository records 88 passing automated
+software tests, which do not measure model quality.
+
 The reported run used QLoRA with the base model loaded in 4-bit NF4. This is
 not post-training quantisation of the adapter or an exported deployment
 model. No completed quantised deployment artifact is documented, and no GGUF
@@ -59,6 +64,13 @@ include the 220 labelled summaries, training must explicitly use
 reproduced by running the notebook unchanged. A fixed seed and a complete
 environment-and-run manifest are not recorded, so identical metrics are not
 guaranteed even when the labelled input is selected.
+
+The contamination report at `report/contamination.md` was generated with
+empty train/test inputs; its zero counts are not evidence of no overlap.
+`docs/TESTSET.md` separately describes an overlap check; the current report
+was not generated from those train/test CSVs, so it does not corroborate that
+separate check. The hallucination audit CSV contains manual notes, not a
+quantitative benchmark, and currently has inconsistent header rows.
 
 ## Future improvements
 

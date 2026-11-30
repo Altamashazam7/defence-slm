@@ -1,44 +1,36 @@
 # Explaining the repository
 
-## Repository structure
+## Project components
 
-- `src/slm_defence/` contains the installable Python package.
-- `tests/` contains automated checks for project behavior.
-- `configs/` is reserved for project configuration.
-- `data/raw/`, `data/interim/`, `data/processed/`, and `data/test/` separate
-  data by processing stage. Source provenance belongs in `data/sources.csv`.
-- `docs/` contains project documentation.
-- `model_card/`, `notebooks/`, `report/`, and `runs/` are reserved for model
-  documentation, exploration, reporting, and run outputs.
-- `Makefile` and `.github/workflows/ci.yml` provide local command placeholders
-  and continuous integration checks.
-
-Only the scope-filter functionality is implemented at this stage. The other
-directories and Makefile targets do not imply that later-stage work is done.
+- `src/slm_defence/extract/` extracts text and quality metadata from source
+  PDFs and HTML pages.
+- `src/slm_defence/tasks/task1/` prepares contextual acronym examples.
+- `src/slm_defence/tasks/task2/` prepares passages, validates summaries, and
+  builds summarisation data.
+- `src/slm_defence/train/` assembles supervised examples, refusal examples,
+  prompts, and QLoRA training preparation.
+- `src/slm_defence/eval/` contains task metrics, hallucination review helpers,
+  and contamination comparison logic.
+- `src/slm_defence/split/` and `src/slm_defence/dedup/` contain dataset
+  splitting and deduplication helpers.
+- `src/slm_defence/scope_filter/` implements a rule-based screening aid.
+- `scripts/` contains source extraction, teacher-summary generation, and
+  adapter chat commands.
+- `tests/` covers package behavior. Data provenance and reports are under
+  `data/`, `docs/`, `report/`, and `runs/`.
 
 ## Scope filter
 
-The scope filter uses a short, explicit list of case-insensitive regular
-expressions to flag classified or restricted material, sensitive operational
-information, and weapon construction or use instructions. `patterns.py` names
-each pattern and its category. `filter_text` in `filter.py` returns immutable
-dataclasses with the allow/block decision, categories, and matched text for
-review.
+The scope filter uses named, case-insensitive regular expressions to flag
+selected categories of restricted or harmful material. It is a preliminary
+screening aid, not a classifier or a security boundary. It can miss
+unrepresented phrasing and flag text that requires human interpretation.
+Passing the filter does not prove that content is safe or appropriate.
 
-This is a simple screening aid, not a classifier or a security boundary.
-It can miss phrasing that is not represented by a rule and can flag wording
-that needs human interpretation. Review flagged material and assess false
-negatives before using the filter for any consequential decision.
+## Command status
 
-## Explaining the code in an interview
-
-1. Describe the goal and why excluded content is grouped into explicit
-   categories.
-2. Walk through how named patterns in `patterns.py` are applied to input text
-   and collected as structured evidence in `filter.py`.
-3. Explain that an empty match list means the text passes this preliminary
-   screen, not that it is proven safe or appropriate.
-4. Show how tests cover allowed procurement and acronym text, blocked
-   categories, and false-positive cases.
-5. Discuss limitations honestly: this baseline is rule-based, phrase coverage
-   is incomplete, and any future evaluation needs measured evidence.
+Run the supported test suite with `pytest`. The Makefile currently contains
+reserved workflow targets that are not implemented; their presence does not
+mean extraction, evaluation, quantisation, or benchmarking can be run through
+those targets. Use the documented scripts and Python APIs for the components
+that are implemented.

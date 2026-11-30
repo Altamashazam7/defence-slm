@@ -5,8 +5,8 @@ Keep one row per source and use the exact column order from the CSV header.
 
 - Use the source's canonical name and URL; do not record credentials or private
   access tokens in the URL.
-- Record `download_date` as an ISO date (`YYYY-MM-DD`). Leave it blank if the
-  source has not been downloaded yet.
+- Record `download_date` as an ISO date. Leave it blank if the source has not
+  been downloaded yet.
 - Copy the applicable licence or terms accurately. If usage terms are unclear,
   record that uncertainty in `notes` and resolve it before using the material.
 - Use `notes` for provenance, scope, or other relevant caveats.

@@ -66,11 +66,10 @@ used one epoch on a Tesla T4 GPU. Its recorded final training loss was
 historical report values, not independently reproduced measurements.
 
 `notebooks/kaggle_train.ipynb` currently prepares the model and trainer but
-does not call the training loop. To include the summarisation labels when
-running training, use `task2_reference_summaries.csv` explicitly as shown in
-the reproducibility section. The default task-2 path in the preparation
-helper points to the unlabelled `task2_passages.csv`, so relying on that
-default will not include the 220 reference-summary examples.
+does not call the training loop. The `prepare_qlora_training` helper accepts
+`task2_reference_summaries.csv` explicitly; its default task-2 path points to
+the unlabelled `task2_passages.csv`, so relying on that default will not
+include the 220 reference-summary examples.
 
 ## QLoRA configuration
 
@@ -91,12 +90,29 @@ not evidence that a post-training quantised deployment model was produced.
 
 ## Evaluation summary
 
-`report/final_results.md` records 84 passing software tests and qualitative
-success for three demo checks: DRDO acronym expansion, a DAP 2020 question,
-and refusal behaviour. The report does not include quantitative model-quality
-scores such as accuracy or ROUGE, nor does it provide measured results for the
-100-item labelled test set. Passing software tests should not be interpreted
-as evidence that model outputs are factually reliable or safe.
+The final-review `pytest` run passed **88 automated tests** and the repository
+records qualitative demo checks for DRDO acronym expansion, a DAP 2020
+question, and refusal behaviour. The test run used Python 3.13, while the
+project declares Python 3.11; repeat validation under Python 3.11 before
+handoff. These are software and example checks, not a model-quality benchmark.
+No quantitative model-quality scores such as accuracy or ROUGE are reported
+for the 100-item labelled test set.
+
+Evaluation assets:
+
+- `data/test/own_test_set_100.csv`: 70 acronym-expansion and 30 summarisation
+  examples with manually prepared labels.
+- `docs/TESTSET.md`: label provenance and the documented overlap-check scope.
+- `report/contamination.md`: an empty-input first-pass report; its zero counts
+  do not establish that overlap is absent.
+- `data/test/hallucination_audit.csv`: manual source-level review notes, not a
+  quantitative or independently reproducible benchmark.
+- `runs/refusal_test.md`: recorded refusal prompts and outcomes.
+- `runs/evaluation_notes.md` and `report/final_results.md`: recorded run and
+  evaluation summaries.
+
+Passing software tests or qualitative checks should not be interpreted as
+evidence that model outputs are factually reliable or safe.
 
 ## Demo
 
@@ -109,11 +125,18 @@ uv run python scripts/chat_with_adapter.py
 ```
 
 The script loads the base model and adapter from Hugging Face and
-`models/final_adapter/`. It may require substantial memory and a network
-connection for the base-model download. Ask a bounded acronym question or
-paste a short public-source passage to summarise; enter `exit` or `quit` to end
-the session. The demo does not retrieve source documents automatically, so
-verify every answer against the original source.
+`models/final_adapter/`. The adapter is **not stored in GitHub**. It is
+included in the assignment submission package and is also distributed via the
+Drive link in [Submission links](#submission-links). Restore or extract the
+adapter so its files are inside `models/final_adapter/` before launching the
+demo. The directory must contain the PEFT adapter files, not another nested
+`final_adapter` directory.
+
+The demo may require substantial memory and a network connection to download
+the base model. Ask a bounded acronym question or paste a short public-source
+passage to summarise; enter `exit` or `quit` to end the session. The demo does
+not retrieve source documents automatically, so verify every answer against
+the original source.
 
 ## Reproducibility
 
@@ -122,20 +145,38 @@ suite:
 
 ```bash
 uv sync --extra train
-uv run pytest
+pytest
 ```
 
-To prepare and explicitly run training with the labelled summary targets on a
-CUDA-enabled environment, use:
+After restoring the adapter into `models/final_adapter/`, launch the demo with:
 
 ```bash
-uv run python -c "from pathlib import Path; from slm_defence.train.train_qlora import prepare_qlora_training; prepared = prepare_qlora_training(task2_path=Path('data/interim/task2_reference_summaries.csv')); result = prepared.trainer.train(); print(result.metrics)"
+uv run python scripts/chat_with_adapter.py
 ```
 
-Training is hardware- and library-version-sensitive. The project does not
-record a fixed random seed or guarantee bit-for-bit reproduction of the
-reported loss, runtime, or adapter. The report's hardware and metrics should
-be treated as recorded run notes, not a reproducibility guarantee.
+The repository records the original run configuration and reported metrics,
+but does not guarantee bit-for-bit reproduction: a fixed random seed and a
+complete run manifest are not recorded. Training is hardware- and
+library-version-sensitive. No retraining is required to run the demo.
+
+## Known limitations
+
+The system has narrow public-source coverage, may omit details in summaries,
+and can produce unsupported or incorrect claims. Procurement terminology and
+acronym coverage is incomplete. Refusal examples are limited, and neither the
+software tests nor qualitative demo checks establish safety or factual
+reliability. The reported QLoRA run used 4-bit loading for the base model;
+post-training quantisation and GGUF benchmarking were not completed. See
+[`LIMITATIONS.md`](LIMITATIONS.md) for details.
+
+## Submission links
+
+- Repository: [Altamashazam7/defence-slm](https://github.com/Altamashazam7/defence-slm)
+- GitHub Releases page: [Releases](https://github.com/Altamashazam7/defence-slm/releases)
+  (no specific release tag is identified in this repository).
+- Adapter in the submission package: `final_adapter.zip`.
+- Adapter Drive link: **[Add the verified shared Drive URL before sending the
+  submission.]**
 
 ## Repository structure
 
@@ -158,3 +199,5 @@ be treated as recorded run notes, not a reproducibility guarantee.
 | `runs/` | Training run output area |
 | `AI_USAGE.md` | AI assistance and human validation disclosure |
 | `LIMITATIONS.md` | Known limitations and unfinished work |
+| `docs/SUBMISSION_CHECKLIST.md` | Final delivery checklist |
+| `docs/FINAL_REVIEW.md` | Submission review findings |

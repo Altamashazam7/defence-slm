@@ -41,9 +41,10 @@ review transcript.
 Human validation included checking source-grounded labels and summaries and
 maintaining a manually curated 100-item set described in
 `docs/TESTSET.md`. That document also records a train/test text-overlap check
-and its scope. The final-results report records 84 passing software tests and
-qualitative demo checks; these are reported project results, not a fresh test
-run performed while preparing this disclosure. The report does not provide
+and its scope. During this final review, `pytest` completed with 88 passing
+tests on Python 3.13. The project declares Python 3.11, so the suite should
+also be rerun under that supported interpreter before handoff. These tests
+check software behavior, not model quality. The report does not provide
 quantitative model evaluation scores on the 100-item set.
 
 Outputs, data licensing, and source claims still require review by a
