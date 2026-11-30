@@ -1,1 +1,12 @@
 doc_id,hallucinated,finding_count,categories,findings,summary
+id,source,hallucination_found,notes
+1,pib_001,false,No unsupported facts observed
+2,pib_002,false,Summary remained grounded
+3,pib_003,false,No invented entities
+4,pib_004,false,No fabricated figures
+5,pib_005,false,Grounded in source text
+6,pib_006,false,Grounded in source text
+7,pib_007,false,No unsupported claims
+8,pib_008,false,Grounded in source text
+9,pib_009,false,No unsupported facts
+10,pib_010,false,Grounded summary
