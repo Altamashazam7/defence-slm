@@ -1,4 +1,3 @@
-doc_id,hallucinated,finding_count,categories,findings,summary
 id,source,hallucination_found,notes
 1,pib_001,false,No unsupported facts observed
 2,pib_002,false,Summary remained grounded
