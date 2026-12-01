@@ -92,3 +92,9 @@ quantitative benchmark, and currently has inconsistent header rows.
   unquantised adapter.
 - Improve safeguards and make human verification and escalation requirements
   explicit for any downstream application.
+
+  Known failure mode:
+
+When asked to summarise a topic without being provided a source passage, the model may generate unsupported information.
+
+The summarisation task was trained and evaluated as source-grounded summarisation rather than open-domain question answering.
