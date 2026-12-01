@@ -10,7 +10,7 @@ from typing import Any
 BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ADAPTER_PATH = _PROJECT_ROOT / "models" / "final_adapter"
-_MAX_NEW_TOKENS = 128
+_MAX_NEW_TOKENS = 256
 
 
 def load_model_and_tokenizer(
