@@ -90,11 +90,10 @@ not evidence that a post-training quantised deployment model was produced.
 
 ## Evaluation summary
 
-The final-review `pytest` run passed **88 automated tests** and the repository
-records qualitative demo checks for DRDO acronym expansion, a DAP 2020
-question, and refusal behaviour. The test run used Python 3.13, while the
-project declares Python 3.11; repeat validation under Python 3.11 before
-handoff. These are software and example checks, not a model-quality benchmark.
+The final-review `uv run pytest` run passed **88 automated tests** and the
+repository records qualitative demo checks for DRDO acronym expansion, a DAP
+2020 question, and refusal behaviour. These are software and example checks,
+not a model-quality benchmark.
 No quantitative model-quality scores such as accuracy or ROUGE are reported
 for the 100-item labelled test set.
 
@@ -120,6 +119,9 @@ Python 3.11 is required. Install the project and its model-inference
 dependencies, then run the interactive chat:
 
 ```bash
+unzip FINAL_SLM.zip
+cd defence_slm_release
+
 uv sync --extra train
 uv run python scripts/chat_with_adapter.py
 ```
@@ -144,13 +146,11 @@ From the repository root, install the locked dependencies and run the test
 suite:
 
 ```bash
+unzip FINAL_SLM.zip
+cd defence_slm_release
+
 uv sync --extra train
-pytest
-```
-
-After restoring the adapter into `models/final_adapter/`, launch the demo with:
-
-```bash
+uv run pytest
 uv run python scripts/chat_with_adapter.py
 ```
 
@@ -175,8 +175,7 @@ post-training quantisation and GGUF benchmarking were not completed. See
 - GitHub Releases page: [Releases](https://github.com/Altamashazam7/defence-slm/releases)
   (no specific release tag is identified in this repository).
 - Adapter in the submission package: `final_adapter.zip`.
-- Adapter Drive link: **[Add the verified shared Drive URL before sending the
-  submission.]**
+- Adapter package Drive link: [FINAL_SLM.zip](https://drive.google.com/file/d/1lYL5RiaL7v-Jcfe9z0xuQBEWMENXOoSq/view)
 
 ## Repository structure
 
