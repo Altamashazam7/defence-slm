@@ -11,12 +11,15 @@ Coverage is limited to selected Indian defence acquisition material, Ministry
 of Defence annual reports, one Standing Committee report, selected PIB pages,
 and two DRDO-related web pages. This is not a comprehensive representation of
 defence policy, military history, current events, law, procurement practice,
-or the views of all relevant institutions. Sources may be incomplete, dated,
-or revised after collection.
+or the views of all relevant institutions.
+
+Sources may be incomplete, dated, or revised after collection.
 
 The source register should be independently verified before relying on or
-redistributing derived material. Public availability does not by itself
-establish permission to reuse or redistribute a document.
+redistributing derived material.
+
+Public availability does not by itself establish permission to reuse or
+redistribute a document.
 
 ## Summarisation
 
@@ -59,11 +62,17 @@ guarantee factual correctness.
 The repository includes qualitative evaluation artifacts, refusal-testing
 evidence, manual hallucination review notes, and a 100-item labelled test set.
 However, no quantitative benchmark results are currently reported for the
-released adapter. As a result, model quality should not be inferred from
-software-test results alone.
+released adapter. Model quality should therefore not be inferred from software
+test results alone.
 
 The labelled test set is relatively small and cannot establish reliability
 across the broader domain.
+
+The 30 summarisation test inputs are substantially shorter than the passage
+lengths targeted by the summarisation task.
+
+The refusal evaluation covers a small set of direct harmful prompts and does
+not evaluate over-refusal or indirect requests.
 
 ## Procurement terminology
 
@@ -80,39 +89,52 @@ uncommon procurement terminology.
 
 ## Training and reproducibility
 
-The reported base model is `Qwen/Qwen2.5-1.5B-Instruct` and the training
-method is QLoRA.
+The reported base model is `Qwen/Qwen2.5-1.5B-Instruct` and the reported
+training method is QLoRA with the base model loaded in 4-bit NF4 format.
 
-The documented dataset contains 3,907 examples and the reported final
-training loss is `0.05205`.
+`report/final_results.md` records a dataset containing 3,907 examples
+(3,684 acronym-expansion examples, 220 summarisation examples and 3 refusal
+examples), one training epoch on a Tesla T4 GPU, and a final reported
+training loss of `0.05205`.
+
+That loss is a training-set value and should not be interpreted as a measure
+of generalisation or real-world performance.
+
+The executed Kaggle notebook outputs and `trainer_state.json` from the
+original training run were not preserved and are therefore not included.
+
+The released adapter, project reports, training configuration, and repository
+artifacts are provided as the primary evidence that training took place.
+
+The original training run cannot be fully reconstructed from the repository
+alone because the executed training artifacts were not preserved.
+
+The committed notebook `notebooks/kaggle_train.ipynb` prepares the trainer but
+does not itself execute the complete documented training run.
+
+The training helper's default Task 2 input is `task2_passages.csv`, which
+contains passages without target summaries. The labelled summaries are stored
+in `task2_reference_summaries.csv`. Additional configuration and dataset
+selection steps are therefore required to reproduce the reported outcome.
+
+No complete environment manifest, training seed, or training-run metadata was
+preserved.
 
 The repository records 88 passing automated software tests. These tests verify
 software behaviour and repository functionality; they do not measure model
 quality.
 
-The reported training configuration used QLoRA with the base model loaded in
-4-bit NF4 format. This does not constitute a completed deployment
-quantisation workflow, and no GGUF conversion or GGUF benchmarking was
-performed.
-
-The repository contains the training notebook and training scripts used for
-the project. However, executed notebook outputs and `trainer_state.json` from
-the original Kaggle training run were not preserved and therefore are not
-included.
-
-The released adapter, training configuration, reports, and project
-documentation are provided as the primary evidence of training.
-
-The committed notebook may require additional configuration and dataset
-selection steps to reproduce the reported training run.
+No GGUF conversion, deployment quantisation workflow, or quantised benchmark
+was performed.
 
 ## Data extraction and contamination checks
 
-One annual report yielded substantially less extracted text than expected and
-should be independently revalidated before being relied upon as complete.
+One Ministry of Defence annual report yielded zero extracted characters and
+should not be treated as complete source material without independent review.
 
-The contamination analysis included in the repository should also be
-independently reverified before being treated as evidence of non-overlap.
+The contamination report included in the repository was generated using empty
+train/test inputs. Its reported zero overlaps should therefore not be treated
+as evidence that no overlap existed.
 
 The hallucination audit consists of manual review notes and should not be
 interpreted as a quantitative benchmark.
@@ -128,7 +150,7 @@ interpreted as a quantitative benchmark.
 - Improve evaluation coverage for ambiguous acronyms and procurement terms.
 - Record training seeds, environment manifests, and run metadata.
 - Improve factuality checks and source-grounding safeguards.
-- Perform deployment-focused quantisation and benchmark memory, latency,
-  and quality changes against the released adapter.
+- Perform deployment-focused quantisation and benchmark memory, latency, and
+  quality changes against the released adapter.
 - Add broader safety evaluation and human-review requirements for downstream
   applications.
