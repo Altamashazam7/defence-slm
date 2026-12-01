@@ -74,7 +74,7 @@ def test_generate_response_uses_chat_template_and_decodes_only_new_tokens() -> N
 
         def generate(self, *, input_ids, max_new_tokens, do_sample, pad_token_id):
             assert input_ids == [[1, 2]]
-            assert max_new_tokens == 128
+            assert max_new_tokens == 256
             assert do_sample is False
             assert pad_token_id == 0
             return [[1, 2, 3, 4]]
