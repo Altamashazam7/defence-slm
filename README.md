@@ -37,8 +37,8 @@ count of every intermediate CSV. The two-task source material is in
 `data/interim/task1_contexts.csv` and
 `data/interim/task2_reference_summaries.csv`; refusal examples are defined in
 `src/slm_defence/train/refusal_dataset.py`. A separate manually labelled
-100-item set is stored in `data/test/own_test_set_100.csv`. Its presence does
-not mean that a model score on that set has been recorded.
+100-item set is stored in `data/test/own_test_set_100.csv`. The held-out
+evaluation of this set is recorded in `runs/evaluation_2026_12_02/`.
 
 ## Data sources
 
@@ -90,25 +90,47 @@ not evidence that a post-training quantised deployment model was produced.
 
 ## Evaluation summary
 
-The final-review `uv run pytest` run passed **88 automated tests** and the
-repository records qualitative demo checks for DRDO acronym expansion, a DAP
-2020 question, and refusal behaviour. These are software and example checks,
-not a model-quality benchmark.
-No quantitative model-quality scores such as accuracy or ROUGE are reported
-for the 100-item labelled test set.
+The latest `uv run pytest` run passed **93 automated tests**. The repository
+records held-out model-quality results for the 100-item labelled test set.
+
+| Task | Count | Result |
+|---|---:|---:|
+| Acronym expansion | 70 | 34 correct (48.57% normalized exact match) |
+| Summarisation | 30 | ROUGE-1 F1 0.434, ROUGE-2 F1 0.205, ROUGE-L F1 0.373 |
+
+These results are recorded in
+[`runs/evaluation_2026_12_02/metrics.json`](runs/evaluation_2026_12_02/metrics.json)
+and
+[`runs/evaluation_2026_12_02/predictions.csv`](runs/evaluation_2026_12_02/predictions.csv).
+The repository also records qualitative demo checks for DRDO acronym expansion,
+a DAP 2020 question, and refusal behaviour. Software tests and qualitative
+checks are not model-quality benchmarks.
 
 Evaluation assets:
 
 - `data/test/own_test_set_100.csv`: 70 acronym-expansion and 30 summarisation
   examples with manually prepared labels.
 - `docs/TESTSET.md`: label provenance and the documented overlap-check scope.
-- `report/contamination.md`: an empty-input first-pass report; its zero counts
-  do not establish that overlap is absent.
+- `runs/evaluation_2026_12_02/contamination.md`: completed contamination audit.
 - `data/test/hallucination_audit.csv`: manual source-level review notes, not a
   quantitative or independently reproducible benchmark.
 - `runs/refusal_test.md`: recorded refusal prompts and outcomes.
 - `runs/evaluation_notes.md` and `report/final_results.md`: recorded run and
   evaluation summaries.
+
+### Contamination audit
+
+The completed audit compared:
+
+- 3904 effective supervised training inputs
+- 100 labelled test inputs
+- 0 exact overlaps
+- 0 shared 13-grams
+- 0 MinHash matches at threshold 0.800
+
+See
+[`runs/evaluation_2026_12_02/contamination.md`](runs/evaluation_2026_12_02/contamination.md).
+"This audit applies only to the recorded training and test corpora and does not establish independence from base-model pretraining data."
 
 Passing software tests or qualitative checks should not be interpreted as
 evidence that model outputs are factually reliable or safe.
