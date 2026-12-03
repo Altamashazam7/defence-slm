@@ -16,14 +16,17 @@
 
 ## Weaknesses
 
-- No quantitative model-quality scores are reported for the 100-item test set.
+- Quantitative results are now recorded for the 100-item held-out set:
+  acronym exact match 34/70 (0.4857142857142857), and summary ROUGE-1/2/L F1
+  0.43436512275096795 / 0.2052243582213635 / 0.3726916589778743. These are
+  text metrics, not factuality or safety scores.
 - `report/contamination.md` was generated with empty inputs. Its zeros are not
   evidence of no overlap; the CSVs exist, but the report was not generated
-  from those records. `docs/TESTSET.md` describes a separate check that this
-  report does not corroborate.
-- `data/test/hallucination_audit.csv` contains two competing header rows. Its
-  notes should not be treated as a reproducible metric without normalizing
-  the file and preserving the review method.
+  from those records. A separate text audit is recorded in
+  `runs/evaluation_2026_12_02/contamination.md`; it does not assess
+  base-model pretraining exposure.
+- `data/test/hallucination_audit.csv` currently contains one CSV header and
+  ten manual review rows. These notes are not a quantitative benchmark.
 - The Kaggle notebook prepares training but does not start it. The training
   helper's default task-2 input is unlabelled passages, so labelled summary
   data must be selected explicitly for any future run.
@@ -43,10 +46,15 @@
 - Publish or identify the intended GitHub release/tag; a release page alone
   does not identify a release version.
 - Fill in the correct email recipients and sender name.
-- Regenerate the contamination report with actual records if it will be cited
-  as evidence. Do not present the empty-input report as a successful
-  contamination result.
+- Cite the dated audit for repository text overlap only; do not present the
+  legacy empty-input report as a successful contamination result.
+- The completed audit compared 3,904 supervised inputs with 100 test inputs
+  and detected no shared source IDs, exact text, 13-gram, or MinHash matches
+  at threshold 0.800. It does not assess base-model pretraining exposure.
 - Treat the manual hallucination audit as qualitative review, not a benchmark.
+- The expanded refusal prompt file is a template until outputs are recorded
+  and reviewed. Keep performance claims limited to the measured 100-item
+  results.
 
 ## Interview questions to prepare for
 
@@ -64,9 +72,9 @@
 
 ## Submission status
 
-**Documentation is substantially prepared, but external handoff is not yet
-complete.** Before sending, add and verify the Drive link, confirm the adapter
-package and restored demo directory, identify the release/tag, and fill in the
-email recipient and sender fields. Run the final validation commands in
+**Evaluation is recorded, but external handoff is not yet complete.** Before
+sending, add and verify the Drive link, confirm the adapter package and
+restored demo directory, identify the release/tag, and fill in the email
+recipient and sender fields. Run the final validation commands in
 `docs/SUBMISSION_CHECKLIST.md`. The reported training values are historical;
-no retraining or new model-quality measurement was performed for this review.
+no retraining was performed.

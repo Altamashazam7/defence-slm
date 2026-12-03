@@ -1,0 +1,178 @@
+{
+  "created_at_utc": "2026-12-02T07:56:00.925207+00:00",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter_path": "/home/altamash/defence-slm/models/final_adapter",
+  "test_csv": "/home/altamash/defence-slm/data/test/own_test_set_100.csv",
+  "test_csv_sha256": "47937ab0d2c0b4c858cbad2f92b2b339af978d9a1f31c9c0769fa05dae17b9ea",
+  "test_rows": 100,
+  "generation": {
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "per_example_sequential_inference": true
+  },
+  "metrics": {
+    "task1": {
+      "count": 70,
+      "correct": 34,
+      "normalized_exact_match": 0.4857142857142857,
+      "per_term": {
+        "ALH": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "AoN": {
+          "count": 3,
+          "correct": 3,
+          "normalized_exact_match": 1.0
+        },
+        "APU": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "AS-HAPS": {
+          "count": 3,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "ASSPL": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "BDL": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "BEL": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "CBRN": {
+          "count": 4,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "DAC": {
+          "count": 3,
+          "correct": 3,
+          "normalized_exact_match": 1.0
+        },
+        "DAP": {
+          "count": 4,
+          "correct": 4,
+          "normalized_exact_match": 1.0
+        },
+        "DEFSAC": {
+          "count": 2,
+          "correct": 1,
+          "normalized_exact_match": 0.5
+        },
+        "DRDO": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "ECGNSS": {
+          "count": 4,
+          "correct": 1,
+          "normalized_exact_match": 0.25
+        },
+        "FY": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "GBMPJ": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "HMV": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "IAF": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "ICG": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "LLLR-I": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "MGT": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "MML": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "MoD": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "MPATGM": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "MRFA": {
+          "count": 3,
+          "correct": 1,
+          "normalized_exact_match": 0.3333333333333333
+        },
+        "RFI": {
+          "count": 3,
+          "correct": 3,
+          "normalized_exact_match": 1.0
+        },
+        "SAT-SAAW": {
+          "count": 2,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "TRL": {
+          "count": 3,
+          "correct": 0,
+          "normalized_exact_match": 0.0
+        },
+        "UAS": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        },
+        "UAV": {
+          "count": 2,
+          "correct": 2,
+          "normalized_exact_match": 1.0
+        }
+      }
+    },
+    "task2": {
+      "count": 30,
+      "macro_rouge1_f1": 0.43436512275096795,
+      "macro_rouge2_f1": 0.2052243582213635,
+      "macro_rougeL_f1": 0.3726916589778743
+    }
+  },
+  "metric_notes": [
+    "Task 1 uses the repository's normalized exact-match implementation.",
+    "Task 2 uses the repository's macro-averaged ROUGE-1/2/L F1 implementation.",
+    "These automatic text-overlap metrics are not a factuality or safety score."
+  ]
+}

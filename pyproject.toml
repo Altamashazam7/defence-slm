@@ -32,3 +32,8 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+# These scripts adjust sys.path before importing project modules for direct execution.
+[tool.ruff.lint.per-file-ignores]
+"scripts/audit_contamination.py" = ["E402"]
+"scripts/evaluate_own_test_set.py" = ["E402"]

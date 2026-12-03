@@ -32,11 +32,9 @@ systems, approval proposals, and budget or policy information.
 ## Contamination precautions
 
 The test items cite `pib_001.html` through `pib_006.html` and
-`pib_008.html` through `pib_013.html`. These document IDs are distinct from
-the sources in the existing acronym-context and summary-passage inputs:
-`task1_contexts.csv` uses `dap2020.pdf`, while `task2_passages.csv` contains
-other document IDs, including `pib_007.html`, `pib_014.html`, and
-`pib_015.html`. No existing training or dataset files were edited.
+`pib_008.html` through `pib_013.html`. The test notes record those source
+identifiers, but source-ID separation alone does not establish text-level
+independence from training inputs.
 
 The test prompts and summaries were independently authored rather than
 copied as rows from the training inputs. Keeping the source-document IDs
@@ -46,12 +44,25 @@ pretraining. The set should therefore be treated as a small, source-grounded
 evaluation set, not as proof of complete independence from all prior model
 exposure.
 
-A contamination check compared the 100 test inputs with the 3,911 rows in the
-existing acronym-context and summary-passage inputs. It found no shared
-document IDs, exact-text matches, shared 13-grams, or MinHash matches at the
-project's 0.8 threshold. This check covers the input text, not model
-pretraining exposure.
+The committed `report/contamination.md` is an empty-input report and does not
+provide evidence about overlap in the repository datasets. A separate audit
+was run with `scripts/audit_contamination.py`; see
+`runs/evaluation_2026_12_02/contamination.md` for the actual inputs, counts,
+and results. It compared 3,904 effective supervised input records with the
+100 test inputs and detected no shared source IDs, exact text, shared 13-grams,
+or MinHash pairs at threshold 0.800. The dated result applies only to the
+recorded files and methods; it cannot establish absence of base-model
+pretraining exposure or complete independence.
 
 Some expected acronym expansions are shared with the source-derived training
 glossary by design; the test measures expansion in independently written,
 held-out contexts rather than novelty of the expansion label.
+
+## Evaluation tooling
+
+The model's task-1 prompt requires both a context and an acronym term. This
+CSV currently has no `term` column. The evaluation runner does not guess terms
+or modify this test file. Its separate term map is
+`runs/evaluation_2026_12_02/task1_terms_template.csv`; the evaluator consumes
+that sidecar via `--task1-terms`. Summary evaluation uses the existing `input`
+and `expected_output` fields directly.

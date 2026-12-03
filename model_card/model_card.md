@@ -11,6 +11,9 @@
 - **Automated software tests:** 88 passed in the final-review run under Python
   3.13. The project declares Python 3.11; these tests are not model-quality
   metrics.
+- **Later code-change test run:** 93 passed under Python 3.13, including five
+  tests for the evaluation tooling. These are software checks, not model
+  quality measurements; Python 3.11 validation remains required.
 
 The run values above are repository-reported results, not a newly reproduced
 training run. The adapter is distributed separately from the GitHub
@@ -36,8 +39,45 @@ URLs, exact download dates, and reuse terms were not retained or verified.
 The repository contains a 100-item labelled test set, contamination notes,
 manual hallucination review notes, and refusal examples. Recorded qualitative
 demo checks cover DRDO acronym expansion, a DAP 2020 question, and refusal
-behaviour. No quantitative task-quality score is reported for the 100-item
-set. The test suite checks software behavior, not factual accuracy.
+behaviour. On the 100-item held-out set, acronym expansion achieved 34/70
+normalized exact matches (0.4857142857142857). Summarisation achieved macro
+ROUGE-1 F1 0.43436512275096795, ROUGE-2 F1 0.2052243582213635, and ROUGE-L F1
+0.3726916589778743. Per-example outputs and metrics are in
+`runs/evaluation_2026_12_02/predictions.csv` and
+`runs/evaluation_2026_12_02/metrics.json`.
+
+### Error analysis
+
+Recorded acronym outputs include hallucinated expansions for rare-domain
+terms such as BDL, GBMPJ, SAT-SAAW, ASSPL, MPATGM, and AS-HAPS; near-match
+wording for HMV and CBRN; and the related-term substitution “Technical
+Readiness Level” for TRL. These are examples from the prediction artifact, not
+category-level rates or a human-verified factuality audit.
+
+### Evaluation limitations
+
+The test set is small and source-specific. Normalized exact match treats
+lexical variants such as singular/plural forms or omitted conjunctions as
+incorrect. ROUGE measures lexical overlap with one reference and does not
+verify factuality. These results do not establish generalization, safety, or
+performance outside this test set. No baseline comparison is reported. The
+25-prompt expanded refusal evaluation remains pending.
+
+A repository-text contamination audit compared 3,904 supervised training
+inputs with 100 test inputs and detected no shared source IDs, exact text,
+shared 13-grams, or MinHash matches at threshold 0.800. This does not measure
+base-model pretraining exposure or prove complete independence; see
+`runs/evaluation_2026_12_02/contamination.md`.
+
+## Hardware validation
+
+User-provided final-validation measurements: Fujitsu laptop, Intel Core
+i5-1135G7, 7.6 GiB system RAM, Ubuntu 26.04.1 LTS under WSL2, and no discrete
+GPU used. One DAC prompt returned "Defence Acquisition Council"; reported
+model load time was 2.34 seconds, with five generated tokens in 4.42 seconds
+(1.13 tokens/second). These measurements have not been independently
+reproduced here. The RAM value is system capacity, not peak process memory;
+process-memory measurement is not available.
 
 ## Limitations
 
